@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google AI 2026 — Team-Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #AAFF00;
+    --black: #0e0e0e;
+    --white: #f5f4ef;
+    --grey: #888;
+    --red: #E03030;
+    --amber: #C8720A;
+    --blue: #1A5FA8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--black);
+    border-bottom: 2px solid var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 48px;
+  }
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--green);
+  }
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+  }
+  .nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 1rem;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s, background 0.2s;
+    border-left: 1px solid #222;
+  }
+  .nav-links a:hover { color: var(--green); background: #1a1a1a; }
+
+  /* ─── STRIPE ─── */
+  .stripe { height: 3px; background: var(--green); }
+  .stripe-top { position: sticky; top: 48px; z-index: 90; }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding-top: 48px;
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-stripe { height: 3px; background: var(--green); }
+  .hero-inner {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 4rem 3rem 3rem;
+    position: relative;
+  }
+  .hero-left { padding-right: 3rem; border-right: 1px solid #2a2a2a; }
+  .hero-right { padding-left: 3rem; display: flex; flex-direction: column; justify-content: space-between; }
+
+  .hero-eyebrow {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem;
+  }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .tag-red { background: rgba(224,48,48,0.2); color: #ff6b6b; border: 1px solid rgba(224,48,48,0.4); }
+  .tag-amber { background: rgba(200,114,10,0.2); color: #ffad5c; border: 1px solid rgba(200,114,10,0.4); }
+  .tag-grey { background: #1e1e1e; color: #888; border: 1px solid #333; }
+  .tag-green { background: rgba(170,255,0,0.15); color: var(--green); border: 1px solid rgba(170,255,0,0.3); }
+  .tag-blue { background: rgba(26,95,168,0.2); color: #6aabf7; border: 1px solid rgba(26,95,168,0.4); }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+  .hero-title .accent { color: var(--green); }
+
+  .hero-subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: #888;
+    line-height: 1.7;
+    border-left: 2px solid var(--green);
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  /* KPI grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #222;
+    border: 1px solid #222;
+    margin-bottom: 2rem;
+  }
+  .kpi-cell {
+    background: var(--black);
+    padding: 1.25rem;
+  }
+  .kpi-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--green);
+  }
+  .kpi-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #666;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+  }
+
+  .hero-alert {
+    background: rgba(224,48,48,0.08);
+    border: 1px solid rgba(224,48,48,0.3);
+    border-left: 3px solid var(--red);
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .hero-alert strong {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #ff6b6b;
+    margin-bottom: 6px;
+  }
+  .hero-alert p { font-size: 13px; color: #bbb; }
+
+  .doodle-star {
+    position: absolute;
+    color: var(--green);
+    font-size: 2rem;
+    opacity: 0.25;
+    user-select: none;
+  }
+
+  /* Video block */
+  .video-wrap {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .video-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .video-label::before {
+    content: '▶';
+    font-size: 8px;
+  }
+  video {
+    width: 100%;
+    display: block;
+    background: #111;
+    border: 1px solid #2a2a2a;
+  }
+  .video-caption {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #555;
+    margin-top: 6px;
+  }
+
+  .hero-refs {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid #222;
+  }
+  .hero-refs a {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #555;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .hero-refs a:hover { color: var(--green); }
+
+  /* ─── SECTION COMMON ─── */
+  section { position: relative; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 3.5rem 3rem 2.5rem;
+    border-bottom: 1px solid #e5e3db;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: rgba(0,0,0,0.07);
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .section-title-wrap {}
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--grey);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--black);
+  }
+  .section-title.on-dark { color: var(--white); }
+
+  .section-body {
+    padding: 2.5rem 3rem;
+  }
+
+  /* ─── DARK SECTION ─── */
+  .dark-section {
+    background: var(--black);
+    color: var(--white);
+  }
+  .dark-section .section-header {
+    border-bottom-color: #2a2a2a;
+  }
+  .dark-section .section-num { color: rgba(255,255,255,0.05); }
+  .dark-section .section-eyebrow { color: #555; }
+  .dark-section p { color: #bbb; }
+
+  /* ─── TWO COL CARDS ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #ddd;
+    border: 1px solid #ddd;
+    margin-bottom: 2rem;
+  }
+  .dark-section .cards-grid { background: #222; border-color: #222; }
+
+  .card {
+    background: var(--white);
+    padding: 1.5rem;
+  }
+  .dark-section .card { background: #111; }
+
+  .card-icon {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+  .card-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+  }
+  .dark-section .card-title { color: var(--white); }
+  .card p { font-size: 13px; line-height: 1.65; }
+  .dark-section .card p { color: #aaa; }
+
+  /* ─── TABLE ─── */
+  table.styled {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+  }
+  table.styled th {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 2px solid #e5e3db;
+    background: #f0efe9;
+  }
+  .dark-section table.styled th {
+    background: #1a1a1a;
+    border-bottom-color: #2a2a2a;
+    color: #555;
+  }
+  table.styled td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e3db;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .dark-section table.styled td {
+    border-bottom-color: #1e1e1e;
+    color: #bbb;
+  }
+  table.styled tr:last-child td { border-bottom: none; }
+
+  /* ─── ALERTS / BLOCKS ─── */
+  .block {
+    border-left: 3px solid;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .block strong {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .block p { font-size: 13px; line-height: 1.65; margin: 0; }
+
+  .block-red { border-color: var(--red); background: rgba(224,48,48,0.07); }
+  .block-red strong { color: var(--red); }
+  .block-red p { color: inherit; }
+
+  .block-amber { border-color: var(--amber); background: rgba(200,114,10,0.07); }
+  .block-amber strong { color: var(--amber); }
+
+  .block-blue { border-color: var(--blue); background: rgba(26,95,168,0.07); }
+  .block-blue strong { color: var(--blue); }
+
+  .block-green { border-color: var(--green); background: rgba(170,255,0,0.06); }
+  .block-green strong { color: #5a8800; }
+  .dark-section .block-green strong { color: var(--green); }
+
+  /* ─── FUNNEL ─── */
+  .funnel {
+    display: flex;
+    border: 1px solid #e0ded6;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 1rem 0;
+    font-size: 11px;
+  }
+  .dark-section .funnel { border-color: #2a2a2a; }
+  .funnel-step {
+    flex: 1;
+    padding: 0.75rem 0.6rem;
+    border-right: 1px solid #e0ded6;
+    min-width: 0;
+  }
+  .dark-section .funnel-step { border-right-color: #2a2a2a; }
+  .funnel-step:last-child { border-right: none; }
+  .funnel-step .fs-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--grey);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .funnel-step .fs-title { font-weight: 700; font-size: 11px; }
+  .funnel-step .fs-desc { font-size: 10px; color: var(--grey); margin-top: 2px; }
+
+  .step-old { background: #fdf0f0; }
+  .step-old .fs-title, .step-old .fs-label, .step-old .fs-desc { color: #a03030; }
+  .step-new { background: #f0f9e8; }
+  .step-new .fs-title, .step-new .fs-label, .step-new .fs-desc { color: #3a6d10; }
+  .step-changed { background: #fdf3e6; }
+  .step-changed .fs-title, .step-changed .fs-label, .step-changed .fs-desc { color: #7a4f0a; }
+
+  .dark-section .step-old { background: rgba(160,48,48,0.15); }
+  .dark-section .step-new { background: rgba(58,109,16,0.15); }
+  .dark-section .step-changed { background: rgba(122,79,10,0.15); }
+
+  /* ─── URGENCY BAR ─── */
+  .urgency {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0.5rem 0 1.25rem;
+  }
+  .urgency-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--grey);
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .urgency-track {
+    flex: 1;
+    height: 4px;
+    background: #ddd;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .dark-section .urgency-track { background: #2a2a2a; }
+  .urgency-fill { height: 100%; border-radius: 2px; }
+  .urgency-red .urgency-fill { background: var(--red); }
+  .urgency-amber .urgency-fill { background: var(--amber); }
+
+  /* ─── STEP CARDS ─── */
+  .step-list { margin: 1rem 0; }
+  .step-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e5e3db;
+  }
+  .dark-section .step-item { border-bottom-color: #1e1e1e; }
+  .step-item:last-child { border-bottom: none; }
+  .step-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: var(--green);
+  }
+  .step-item-body strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .dark-section .step-item-body strong { color: var(--white); }
+  .step-item-body p { font-size: 12px; color: var(--grey); margin: 0; line-height: 1.6; }
+
+  /* ─── DIVIDER ─── */
+  .divider { border: none; border-top: 1px solid #e5e3db; margin: 1.75rem 0; }
+  .dark-section .divider { border-top-color: #222; }
+
+  /* ─── SUB HEADING ─── */
+  h3.sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--grey);
+    margin: 1.5rem 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3.sub::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 2px;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* ─── REFS ─── */
+  .refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e3db;
+  }
+  .dark-section .refs { border-top-color: #222; }
+  .refs a {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--grey);
+    text-decoration: none;
+    padding: 3px 8px;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .dark-section .refs a { border-color: #333; }
+  .refs a:hover { color: var(--green); border-color: var(--green); }
+
+  /* ─── LINKS ─── */
+  a { color: var(--blue); text-decoration: underline; text-decoration-color: rgba(26,95,168,0.3); }
+  .dark-section a { color: #6aabf7; text-decoration-color: rgba(106,171,247,0.3); }
+
+  /* ─── HIGHLIGHT BAND ─── */
+  .highlight-band {
+    background: var(--green);
+    padding: 2.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .highlight-band h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .highlight-band p {
+    font-size: 14px;
+    color: rgba(0,0,0,0.7);
+    max-width: 60ch;
+  }
+  .band-doodle {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 5rem;
+    opacity: 0.15;
+    user-select: none;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: -0.05em;
+    color: var(--black);
+  }
+
+  /* ─── FINAL TABLE SECTION ─── */
+  .final-section {
+    background: var(--black);
+  }
+  code {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    background: #f0efe9;
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+  }
+  .dark-section code {
+    background: #1a1a1a;
+    border-color: #333;
+    color: var(--green);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 3px solid var(--green);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--green);
+    letter-spacing: 0.1em;
+  }
+  .footer-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #444;
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  /* ─── SCROLL ANIMATION ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+    .hero-left { padding-right: 0; border-right: none; border-bottom: 1px solid #2a2a2a; padding-bottom: 2rem; margin-bottom: 2rem; }
+    .hero-right { padding-left: 0; }
+    .section-header, .section-body { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .highlight-band { padding: 2rem 1.5rem; }
+    .band-doodle { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem; }
+    .footer-note { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Google AI 2026</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Überblick</a></li>
+    <li><a href="#changes">Was sich ändert</a></li>
+    <li><a href="#traffic">Traffic</a></li>
+    <li><a href="#journey">User Journey</a></li>
+    <li><a href="#checkout">Checkout</a></li>
+    <li><a href="#attribution">Attribution</a></li>
+    <li><a href="#actions">Maßnahmen</a></li>
+    <li><a href="#summary">Fazit</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — HERO / ÜBERBLICK
+═══════════════════════════════════════════ -->
+<section id="overview" class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-inner">
+
+    <div class="hero-left">
+      <div class="hero-eyebrow fade-in">
+        <span class="tag tag-red">Google I/O 2026</span>
+        <span class="tag tag-amber">19. Mai 2026</span>
+        <span class="tag tag-grey">Luka</span>
+      </div>
+
+      <h1 class="hero-title fade-in">
+        Google Search ist<br>keine <span class="accent">Such&shy;maschine</span> mehr
+      </h1>
+
+      <p class="hero-subtitle fade-in">
+        Was sich verändert hat, was in unserem Tracking-Stack kaputtgeht — und was wir jetzt tun.
+      </p>
+
+      <div class="kpi-grid fade-in">
+        <div class="kpi-cell">
+          <div class="kpi-num">1 Mrd.+</div>
+          <div class="kpi-label">AI Mode Nutzer/Monat — erstes Jahr</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">60%</div>
+          <div class="kpi-label">aller Suchanfragen enden heute ohne Klick</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">11%</div>
+          <div class="kpi-label">CTR auf Position #1 (war 27 %)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">−30%</div>
+          <div class="kpi-label">organische Klicks seit AI Overviews</div>
+        </div>
+      </div>
+
+      <div class="hero-alert fade-in">
+        <strong>Zusammenfassung in einem Satz</strong>
+        <p>Google hat sich vom Traffic-Sender zum Antwort-Geber und Transaktions-Abwickler entwickelt. Unsere Measurement-Infrastruktur wurde für das alte Modell gebaut.</p>
+      </div>
+
+      <div class="hero-refs fade-in">
+        <a href="https://blog.google/products-and-platforms/products/search/search-io-2026/" target="_blank">Google I/O 2026 offiziell ↗</a>
+        <a href="https://beam.ai/agentic-insights/google-io-2026-search-box-ai-agents-enterprise" target="_blank">Traffic-Daten (Beam.ai) ↗</a>
+        <a href="https://sqmagazine.co.uk/ai-overviews-statistics/" target="_blank">AI Overviews Statistiken ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="video-wrap fade-in">
+        <div class="video-label">AI Mode — Allgemeine Übersicht</div>
+        <video controls preload="metadata">
+          <source src="AI_Mode.mp4" type="video/mp4">
+        </video>
+        <div class="video-caption">Einführung in die neue Google-Sucherfahrung — Gesprächssuche, multimodale Eingabe, AI Overviews</div>
+      </div>
+
+      <div class="doodle-star" style="bottom:3rem;right:2rem;font-size:3rem;">✦</div>
+      <div class="doodle-star" style="top:5rem;right:4rem;font-size:1.5rem;">★</div>
+    </div>
+
+  </div>
+  <div class="hero-stripe"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — WAS SICH GEÄNDERT HAT
+═══════════════════════════════════════════ -->
+<section id="changes">
+  <div class="stripe"></div>
+  <div class="section-header fade-in">
+    <div class="section-num">02</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Folie 2 — Vier Ankündigungen</div>
+      <h2 class="section-title">Vier Ankündigungen, die zählen</h2>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div class="cards-grid fade-in">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <div class="card-title">Informationsagenten</div>
+        <p>24/7-Hintergrundüberwachung — Nutzer müssen nie wieder aktiv suchen. Proaktive Push-Benachrichtigungen mit KI-Zusammenfassungen. <a href="https://techcrunch.com/2026/05/19/how-to-use-googles-new-ai-agents-to-go-beyond-your-standard-searches/" target="_blank">TechCrunch ↗</a></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🖥</div>
+        <div class="card-title">Neue Suchleiste</div>
+        <p>Gemini 3.5 Flash. Akzeptiert Text, Dateien, Bilder, Video, Chrome-Tabs. Gibt KI-Erlebnisse zurück — keine Links mehr. <a href="https://blog.google/products-and-platforms/products/search/search-io-2026/" target="_blank">Google Blog ↗</a></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛒</div>
+        <div class="card-title">Agentic Checkout</div>
+        <p>"Buy for me" + Universal Cart. Google schließt Käufe über Google Pay direkt auf der eigenen Oberfläche ab — kostenlos für alle Nutzer (US). <a href="https://blog.google/products/shopping/google-shopping-ai-mode-virtual-try-on-update/" target="_blank">Google Shopping ↗</a></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Gemini Spark</div>
+        <p>Persistenter Cloud-Agent — arbeitet auch wenn das Gerät aus ist. US Ultra $100/$200/Monat. <a href="https://9to5google.com/2026/05/29/gemini-spark-ultra-us/" target="_blank">9to5Google ↗</a></p>
+      </div>
+    </div>
+
+    <table class="styled fade-in">
+      <tr><th>Funktion</th><th>Verfügbarkeit</th><th>Preis</th></tr>
+      <tr><td>AI Mode Shopping / "Buy for me"</td><td><span class="tag tag-green">Alle Nutzer, US</span></td><td>Kostenlos (Google Pay)</td></tr>
+      <tr><td>Informationsagenten</td><td><span class="tag tag-amber">AI Pro + Ultra, Sommer 2026</span></td><td>ab $19,99/Mo</td></tr>
+      <tr><td>Gemini Spark</td><td><span class="tag tag-amber">Ultra $100+$200, nur US</span></td><td>ab $100/Mo</td></tr>
+      <tr><td>Project Mariner</td><td><span class="tag tag-red">Nur Ultra $200, nur US</span></td><td>$200/Mo</td></tr>
+    </table>
+
+    <p style="font-size:13px;color:var(--grey);">DSA-Abschaltung: September 2026 → Zwangsmigration zu AI Max. <a href="https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/" target="_blank">Google Ads Blog ↗</a></p>
+
+    <div class="refs fade-in">
+      <a href="https://www.digitalapplied.com/blog/google-ai-plans-free-plus-pro-ultra-2026" target="_blank">Tier-Vergleich ↗</a>
+      <a href="https://blog.google/products/shopping/google-shopping-ai-mode-virtual-try-on-update/" target="_blank">Shopping offiziell ↗</a>
+      <a href="https://www.buildmvpfast.com/blog/google-ai-ultra-plan-100-month-developer-features-2026" target="_blank">Ultra $100 vs $200 ↗</a>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — KI ÜBERNIMMT SUCHTRAFFIC
+═══════════════════════════════════════════ -->
+<section id="traffic" class="dark-section">
+  <div class="section-header fade-in">
+    <div class="section-num">03</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Änderung 1 — Bereits live, weltweit</div>
+      <h2 class="section-title on-dark">KI-Suche ersetzt direkten Traffic</h2>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;" class="fade-in">
+      <span class="tag tag-red">Dringlichkeit: hoch</span>
+      <span class="tag tag-amber">Betrifft alle Kunden</span>
+      <span class="tag tag-grey">Bereits live, weltweit</span>
+    </div>
+    <div class="urgency urgency-red fade-in">
+      <span class="urgency-label">Dringlichkeit</span>
+      <div class="urgency-track"><div class="urgency-fill" style="width:90%"></div></div>
+    </div>
+
+    <h3 class="sub fade-in">Was passiert ist</h3>
+    <p class="fade-in">AI Overviews erscheinen bei ~48 % aller getrackten Suchanfragen. <a href="https://sqmagazine.co.uk/ai-overviews-statistics/" target="_blank">BrightEdge</a>: Impressionen +49 %, Klicks −30 %. CTR auf Position #1: 27 % → 11 %. <a href="https://beam.ai/agentic-insights/google-io-2026-search-box-ai-agents-enterprise" target="_blank">SISTRIX März 2026 ↗</a></p>
+
+    <h3 class="sub fade-in">Website-Strategie</h3>
+    <p class="fade-in">Position #1 ist nicht mehr das Ziel — <strong style="color:var(--white)">in der KI-Antwort zitiert werden</strong> ist es. Marken in AI Overviews erhalten 35 % mehr organische Klicks als nicht zitierte Wettbewerber. Seitenstruktur, Schema-Markup und E-E-A-T bestimmen KI-Aufnahme — nicht mehr klassische Rankings. <a href="https://launchcodex.com/blog/seo-geo-ai/google-io-ai-search-seo-update/" target="_blank">Launchcodex ↗</a></p>
+
+    <div class="block block-amber fade-in">
+      <strong>Neue Anforderung an Website-Aufbau</strong>
+      <p>Websites müssen zuerst maschinenlesbar sein. Inhalte müssen konkrete Fragen direkt beantworten, saubere strukturierte Daten enthalten und zitierfähig sein. Eine optisch ansprechende Startseite, die Googles KI nicht parsen kann, ist unsichtbar.</p>
+    </div>
+
+    <h3 class="sub fade-in">Tracking-Konsequenz</h3>
+    <p class="fade-in">Das AI Overview Click-Tracking-Signal wurde von Google Anfang Mai 2026 entfernt — ohne Ersatz. <a href="https://roirevolution.com/blog/ai-search-google-io-2026/" target="_blank">ROI Revolution ↗</a>. KI-Präsenz nur noch über Rank-Tracker messbar — nicht über GA4 oder GSC.</p>
+
+    <div class="block block-blue fade-in">
+      <strong>Strategie: GEO (Generative Engine Optimisation)</strong>
+      <p>Content auf direkte Antwortstruktur prüfen. FAQ-, Produkt- und Review-Schema ergänzen. Impressionen + Zitierungen neben Klicks in Dashboards aufnehmen. <a href="https://www.justwords.in/blog/google-io-2026-seo-content-marketing/" target="_blank">GEO-Leitfaden ↗</a></p>
+    </div>
+
+    <div class="refs fade-in">
+      <a href="https://sqmagazine.co.uk/ai-overviews-statistics/" target="_blank">AI Overviews Stats 2026 ↗</a>
+      <a href="https://beam.ai/agentic-insights/google-io-2026-search-box-ai-agents-enterprise" target="_blank">CTR-Daten ↗</a>
+      <a href="https://roirevolution.com/blog/ai-search-google-io-2026/" target="_blank">ROI Revolution ↗</a>
+      <a href="https://launchcodex.com/blog/seo-geo-ai/google-io-ai-search-seo-update/" target="_blank">KI-Zitierungseffekt ↗</a>
+      <a href="https://www.justwords.in/blog/google-io-2026-seo-content-marketing/" target="_blank">GEO erklärt ↗</a>
+      <a href="https://modo25.com/blog/news-insights/latest-news/google-i-o-2026-the-day-search-stopped-being-a-search-engine/" target="_blank">Modo25 ↗</a>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — USER JOURNEY VERLAGERT SICH
+═══════════════════════════════════════════ -->
+<section id="journey">
+  <div class="section-header fade-in">
+    <div class="section-num">04</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Änderung 2 — Bricht Attribution auf</div>
+      <h2 class="section-title">Die User Journey beginnt außerhalb unserer Websites</h2>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;" class="fade-in">
+      <span class="tag tag-red">Dringlichkeit: hoch</span>
+      <span class="tag tag-amber">Bricht Attribution auf</span>
+      <span class="tag tag-grey">Bereits live</span>
+    </div>
+    <div class="urgency urgency-red fade-in">
+      <span class="urgency-label">Dringlichkeit</span>
+      <div class="urgency-track"><div class="urgency-fill" style="width:85%"></div></div>
+    </div>
+
+    <div class="video-wrap fade-in">
+      <div class="video-label" style="color:var(--blue);">Agentic Capabilities — AI Mode (Teilweiser Checkout)</div>
+      <video controls preload="metadata">
+        <source src="Agentic_Capabilities_-_AI_Mode.mp4" type="video/mp4">
+      </video>
+      <div class="video-caption" style="color:var(--grey);">KI-Agent browst, vergleicht und übernimmt teilweise den Checkout — Nutzer springt erst am Zahlungsschritt ein</div>
+    </div>
+
+    <h3 class="sub fade-in">Alter Funnel</h3>
+    <div class="funnel fade-in">
+      <div class="funnel-step step-old"><div class="fs-label">Alt: Start</div><div class="fs-title">Seitenaufruf</div><div class="fs-desc">User landet auf Seite</div></div>
+      <div class="funnel-step"><div class="fs-label"></div><div class="fs-title">Browse</div><div class="fs-desc">PDP, PLP, Content</div></div>
+      <div class="funnel-step step-changed"><div class="fs-label">Consent feuert</div><div class="fs-title">Warenkorb</div><div class="fs-desc">Mid-Funnel</div></div>
+      <div class="funnel-step"><div class="fs-label"></div><div class="fs-title">Checkout</div><div class="fs-desc">Mehrstufig</div></div>
+      <div class="funnel-step"><div class="fs-label"></div><div class="fs-title">Kauf</div><div class="fs-desc">Conversion</div></div>
+    </div>
+
+    <h3 class="sub fade-in">Neuer Funnel (mit KI-Agent)</h3>
+    <div class="funnel fade-in">
+      <div class="funnel-step step-new"><div class="fs-label">Neu: KI sucht</div><div class="fs-title">Off-site</div><div class="fs-desc">Noch keine Session</div></div>
+      <div class="funnel-step step-new"><div class="fs-label">KI vergleicht</div><div class="fs-title">Off-site</div><div class="fs-desc">Cloud-Browser</div></div>
+      <div class="funnel-step step-changed"><div class="fs-label">Erster Touchpoint</div><div class="fs-title">Checkout-Start</div><div class="fs-desc">Consent feuert HIER</div></div>
+      <div class="funnel-step step-changed"><div class="fs-label">Kritisch</div><div class="fs-title">Consent</div><div class="fs-desc">Kein Consent = kein Tracking</div></div>
+      <div class="funnel-step"><div class="fs-label">CVV-Übergabe</div><div class="fs-title">Kauf</div><div class="fs-desc">Nutzer übernimmt</div></div>
+    </div>
+
+    <h3 class="sub fade-in">Was wir bestätigt haben</h3>
+    <p class="fade-in">Project Mariner browst in einem virtuellen Cloud-Browser. Beim Checkout-Handoff kommt der Nutzer als neue Session vom eigenen Gerät an — keine Cookie-Spur auf der Kundenseite. Session startet bei <code>begin_checkout</code>. <a href="https://www.buildfastwithai.com/blogs/gemini-spark-google-ai-agent-how-it-works" target="_blank">Build Fast with AI ↗</a></p>
+
+    <div class="block block-red fade-in">
+      <strong>Die Consent-Konsequenz</strong>
+      <p>Consent ist das erste Event — nicht der Seitenaufruf. Die Consent-Rate auf der Checkout-Seite bestimmt direkt, ob der Kauf getrackt wird. Ein schlecht platziertes Banner = dunkle Conversions.</p>
+    </div>
+
+    <h3 class="sub fade-in">EU-Timeline</h3>
+    <p class="fade-in">Informationsagenten noch nicht in DE verfügbar — Rollout US AI Pro/Ultra Sommer 2026. <a href="https://bitcoinworld.co.in/google-ai-agents-search-io-2026/" target="_blank">Bestätigte Timeline ↗</a>. AI Mode Browsing ist seit Oktober 2025 in der EU verfügbar. <a href="https://weventure.de/en/blog/ai-mode" target="_blank">weventure.de ↗</a></p>
+
+    <div class="block block-blue fade-in">
+      <strong>Strategie</strong>
+      <p>Consent-Banner auf Checkout-Seiten prüfen. <code>begin_checkout</code> auch bei direktem Einstieg testen. Funnel-Reporting neu rahmen: begin_checkout = neuer Funnel-Start.</p>
+    </div>
+
+    <div class="refs fade-in">
+      <a href="https://modo25.com/blog/news-insights/latest-news/google-i-o-2026-the-day-search-stopped-being-a-search-engine/" target="_blank">Modo25 ↗</a>
+      <a href="https://www.buildfastwithai.com/blogs/gemini-spark-google-ai-agent-how-it-works" target="_blank">Mariner-Architektur ↗</a>
+      <a href="https://weventure.de/en/blog/ai-mode" target="_blank">AI Mode EU ↗</a>
+      <a href="https://bitcoinworld.co.in/google-ai-agents-search-io-2026/" target="_blank">Agenten Timeline ↗</a>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5 — AGENTIC CHECKOUT
+═══════════════════════════════════════════ -->
+<section id="checkout" class="dark-section">
+  <div class="section-header fade-in">
+    <div class="section-num">05</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Änderung 3 — US, im Rollout</div>
+      <h2 class="section-title on-dark">Agentic Checkout — Einkäufe direkt bei Google</h2>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;" class="fade-in">
+      <span class="tag tag-amber">Dringlichkeit: mittel jetzt, hoch in 12 Monaten</span>
+      <span class="tag tag-grey">US, im Rollout</span>
+    </div>
+    <div class="urgency urgency-amber fade-in">
+      <span class="urgency-label">Dringlichkeit</span>
+      <div class="urgency-track"><div class="urgency-fill" style="width:55%"></div></div>
+    </div>
+
+    <div class="video-wrap fade-in">
+      <div class="video-label">Vollständiger Checkout in AI Mode — Travel Bag Demo</div>
+      <video controls preload="metadata">
+        <source src="AIM_TravelBag_miniflow3-Autobuy_250519a.mp4" type="video/mp4">
+      </video>
+      <div class="video-caption">Kompletter Kaufprozess innerhalb von Google: Suche → Vergleich → "Buy for me" → Bestätigung via Google Pay — keine Website-Visit des Nutzers</div>
+    </div>
+
+    <h3 class="sub fade-in">Was tatsächlich passiert</h3>
+    <p class="fade-in">Nutzer tippt "Preis verfolgen" → setzt Größe/Farbe/Budget → Preissenkungsbenachrichtigung → "buy for me" → Google Pay schließt per <strong style="color:var(--white)">Universal Commerce Protocol (UCP)</strong> API ab. <a href="https://blog.google/products/shopping/google-shopping-ai-mode-virtual-try-on-update/" target="_blank">Offizieller Google Blog ↗</a>. Die Website wird nie im Browser des Nutzers geöffnet. Kein Seitenaufruf. Keine Session. Kein Consent.</p>
+
+    <div class="block block-red fade-in">
+      <strong>Kein Tracking by default</strong>
+      <p>GA4, Meta Pixel, TikTok Pixel — alle blind. Einziges Signal: Bestellung über Merchant Center API. <a href="https://ceaksan.com/en/ucp-universal-commerce-protocol-agentic-commerce" target="_blank">Quelle ↗</a></p>
+    </div>
+
+    <h3 class="sub fade-in">UCP technisch</h3>
+    <p class="fade-in">Händler veröffentlicht JSON-Manifest unter <code>/.well-known/ucp</code>. Google-Agent fragt ab, handelt via OAuth aus, POSTet direkt zum Checkout-Endpoint — am Web-Frontend vorbei. <a href="https://developers.google.com/merchant/ucp/guides/ucp-profile" target="_blank">UCP Developer Docs ↗</a> · <a href="https://shopify.engineering/ucp" target="_blank">Shopify Engineering ↗</a>. Nur Produkte mit <code>native_commerce: checkout_eligibility=TRUE</code> erhalten den "Kaufen"-Button.</p>
+
+    <h3 class="sub fade-in">EU-Relevanz: Zalando ist bereits dabei</h3>
+    <p class="fade-in">UCP-Partner: Zalando, Adyen, Stripe, Mastercard, Visa. <a href="https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/" target="_blank">Google Developer Blog ↗</a>. Infrastruktur in Europa live. Shopify-Händler mit Google Pay können Early Access beantragen. <a href="https://support.google.com/merchants/answer/16992327" target="_blank">Merchant Center Onboarding ↗</a></p>
+
+    <div class="block block-amber fade-in">
+      <strong>Offene Fragen</strong>
+      <p>Cookie-Persistenz vom Cloud-Browser? Google Ads Auto-Attribution für UCP-Conversions? Als offenes Risiko in Kunden-Reports vermerken.</p>
+    </div>
+
+    <div class="block block-green fade-in">
+      <strong>Strategie</strong>
+      <p>Google Pay für E-Commerce Projekte prüfen. UCP Early-Access-Formular einreichen. <code>native_commerce</code>-Attribut setzen. Server-side Conversion Tracking für UCP planen.</p>
+    </div>
+
+    <div class="refs fade-in">
+      <a href="https://blog.google/products/shopping/google-shopping-ai-mode-virtual-try-on-update/" target="_blank">Google Shopping ↗</a>
+      <a href="https://developers.google.com/merchant/ucp/guides/ucp-profile" target="_blank">UCP Developer Docs ↗</a>
+      <a href="https://shopify.engineering/ucp" target="_blank">Shopify UCP ↗</a>
+      <a href="https://ceaksan.com/en/ucp-universal-commerce-protocol-agentic-commerce" target="_blank">UCP Tracking-Impact ↗</a>
+      <a href="https://support.google.com/merchants/answer/16992327" target="_blank">Merchant Center ↗</a>
+      <a href="https://www.semrush.com/blog/universal-commerce-protocol/" target="_blank">Semrush UCP Guide ↗</a>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6 — ATTRIBUTION
+═══════════════════════════════════════════ -->
+<section id="attribution">
+  <div class="section-header fade-in">
+    <div class="section-num">06</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Die entscheidende Folie</div>
+      <h2 class="section-title">Attribution: Was wissen wir, was geht kaputt</h2>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <h3 class="sub fade-in">Was wir wissen (bestätigt)</h3>
+    <table class="styled fade-in">
+      <tr><th>Szenario</th><th>Was Tracking sieht</th><th>Quelle</th></tr>
+      <tr><td>Standard AI Mode → Nutzer klickt durch</td><td>Normale Session, Cookie feuert</td><td><a href="https://modo25.com/blog/news-insights/latest-news/google-i-o-2026-the-day-search-stopped-being-a-search-engine/" target="_blank">Modo25 ↗</a></td></tr>
+      <tr><td>Project Mariner Handoff beim Checkout</td><td>Session startet bei begin_checkout, keine Attribution davor</td><td><a href="https://www.buildfastwithai.com/blogs/gemini-spark-google-ai-agent-how-it-works" target="_blank">Build Fast ↗</a></td></tr>
+      <tr><td>UCP "buy for me"</td><td>Keine Session, kein Pixel, kein GA4-Event. Nur API-Bestellung</td><td><a href="https://ceaksan.com/en/ucp-universal-commerce-protocol-agentic-commerce" target="_blank">ceaksan.com ↗</a></td></tr>
+      <tr><td>AI Overview Zitierung (organisch)</td><td>Click-Signal Mai 2026 entfernt — nur GSC-Impressionen</td><td><a href="https://roirevolution.com/blog/ai-search-google-io-2026/" target="_blank">ROI Revolution ↗</a></td></tr>
+      <tr><td>Conversational Discovery Ad Klick</td><td>Normaler GCLID; noch im Test, nicht live</td><td><a href="https://www.getpassionfruit.com/blog/google-ai-mode-ads-conversational-discovery-and-highlighted-answers-explained" target="_blank">Passionfruit ↗</a></td></tr>
+    </table>
+
+    <h3 class="sub fade-in">Google Ads Kannibalismus-Risiko</h3>
+    <div class="block block-amber fade-in">
+      <strong>Google schreibt UCP-Conversions sich selbst zu</strong>
+      <p>Attribution läuft S2S über Merchant Center — Google Ads beansprucht diese als bezahlt-attributiert. Kein anderer Kanal kann dieselbe Conversion beanspruchen. ROAS in Google Ads wird künstlich stark aussehen. <a href="https://www.adbeacon.com/google-gemini-universal-commerce-protocol-attribution/" target="_blank">AdBeacon Analyse ↗</a></p>
+    </div>
+
+    <h3 class="sub fade-in">Was sich je nach Ausmaß ändern muss</h3>
+    <table class="styled fade-in">
+      <tr><th>Ausmaß</th><th>Notwendige Änderung</th></tr>
+      <tr><td><span class="tag tag-green">Gering (jetzt)</span> Gelegentliche AI Mode Session</td><td>Impressionen + Zitierungen ins Reporting. Session-Untererfassung kennzeichnen.</td></tr>
+      <tr><td><span class="tag tag-amber">Mittel (6–12 Mo)</span> Regelmäßige Agenten-Checkouts</td><td>Server-side Conversion Tracking via Google Ads API. Merchant Center Order-IDs mit GA4 abgleichen.</td></tr>
+      <tr><td><span class="tag tag-red">Hoch (12–18 Mo)</span> UCP mainstream in EU</td><td>Vollständige Neuarchitektur: UCP Webhook → S2S Event → alle Ad-Plattformen. Last-Click → Assisted/Blended.</td></tr>
+    </table>
+
+    <div class="block block-red fade-in">
+      <strong>DSGVO Live-Risiko — jetzt flaggen</strong>
+      <p>Deutscher Nutzer schließt UCP-Kauf bei Google ab — hat nie ein Consent-Banner gesehen. Kein Pixel, kein Cookie, keine Consent-Anfrage auf Händlerseite. Aktive Compliance-Lücke für alle EU-Kunden mit UCP-fähigen Produkten.</p>
+    </div>
+
+    <div class="refs fade-in">
+      <a href="https://modo25.com/blog/news-insights/latest-news/google-i-o-2026-the-day-search-stopped-being-a-search-engine/" target="_blank">Modo25 ↗</a>
+      <a href="https://roirevolution.com/blog/ai-search-google-io-2026/" target="_blank">ROI Revolution ↗</a>
+      <a href="https://ceaksan.com/en/ucp-universal-commerce-protocol-agentic-commerce" target="_blank">UCP Tracking ↗</a>
+      <a href="https://www.adbeacon.com/google-gemini-universal-commerce-protocol-attribution/" target="_blank">AdBeacon ↗</a>
+      <a href="https://ingestlabs.com/blogs/the-complete-server-side-tracking-2026/" target="_blank">S2S Tracking ↗</a>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     HIGHLIGHT BAND
+═══════════════════════════════════════════ -->
+<div class="highlight-band fade-in">
+  <h2>Vier strategische Maßnahmen</h2>
+  <p>Was wir jetzt, dieses Quartal und in den nächsten 18 Monaten tun müssen — konkret und priorisiert.</p>
+  <div class="band-doodle">→</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 7 — NÄCHSTE SCHRITTE
+═══════════════════════════════════════════ -->
+<section id="actions" class="dark-section">
+  <div class="section-header fade-in">
+    <div class="section-num">07</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Nächste Schritte & Strategie</div>
+      <h2 class="section-title on-dark">Nächste Schritte — vier strategische Maßnahmen</h2>
+    </div>
+  </div>
+
+  <div class="section-body">
+
+    <!-- MASSNAHME 1 -->
+    <h3 class="sub fade-in" style="color:var(--green);font-size:12px;">🔍 Maßnahme 1 — GEO (Generative Engine Optimisation)</h3>
+    <p style="font-family:'Space Mono',monospace;font-size:9px;color:#555;margin-bottom:1rem;" class="fade-in">Für alle Kunden mit Content- / SEO-Anteil</p>
+    <div class="step-list fade-in">
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>Strukturierte Daten auf allen Kundenseiten prüfen</strong>
+          <p>Schema.org FAQ, Produkt, Review, Organisation. Diese Signale zieht AI Overviews heran. <a href="https://www.justwords.in/blog/google-io-2026-seo-content-marketing/" target="_blank">GEO Implementierungsleitfaden ↗</a></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>KI-Sichtbarkeit in alle Dashboards aufnehmen</strong>
+          <p>GSC-Impressionen + AI Overview-Präsenz (Semrush, BrightEdge). Impressionen sind jetzt primäre KPI. <a href="https://launchcodex.com/blog/seo-geo-ai/google-io-ai-search-seo-update/" target="_blank">Messansatz ↗</a></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>Content muss konkrete Fragen direkt beantworten</strong>
+          <p>KI wählt zitierfähige Quellen. Dünner Content und Keyword-Stuffing werden bestraft. <a href="https://chrisraulf.com/google-io-2026-ai-search-recap/" target="_blank">AI SEO Recap ↗</a></p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- MASSNAHME 2 -->
+    <h3 class="sub fade-in" style="color:var(--green);font-size:12px;">📣 Maßnahme 2 — AI Max Kampagnen</h3>
+    <p style="font-family:'Space Mono',monospace;font-size:9px;color:#555;margin-bottom:1rem;" class="fade-in">Pflicht bis September 2026 — jetzt handeln</p>
+    <div class="step-list fade-in">
+      <div class="step-item">
+        <div class="step-check" style="border-color:var(--amber);color:var(--amber);">!</div>
+        <div class="step-item-body">
+          <strong>DSA-Abschaltung September 2026 — Zwangsmigration</strong>
+          <p>Alle Kunden mit DSA, ACA oder Broad Match werden automatisch migriert. Jetzt migrieren = Kontrolle behalten. <a href="https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/" target="_blank">Google ↗</a> · <a href="https://ppcblogpro.com/google-ai-max-replaces-dynamic-search-ads/" target="_blank">Migrations-Guide ↗</a></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>Drei AI Max Features brauchen aktives Monitoring</strong>
+          <p>Search Term Matching, Text Customisation (Gemini schreibt Copy), Final URL Expansion (KI wählt Landingpages). <a href="https://blog.google/products/ads-commerce/ai-max-new-features/" target="_blank">Offizieller Guide ↗</a></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>Neue Anzeigenformate in AI Mode — im Test</strong>
+          <p>Conversational Discovery Ads + Highlighted Answers. Beide mit "Gesponsert"-Label + KI-Erklärung. US-Test, noch kein Datum. <a href="https://searchengineland.com/google-tests-new-conversational-ad-formats-in-ai-mode-and-search-478115" target="_blank">Search Engine Land ↗</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="block block-amber fade-in">
+      <p>Achtung: Unabhängige Studien zeigen ~35 % niedrigeren ROAS mit AI Max. Googles eigene Zahl: 14 % → 7 % Uplift seit Launch. Vor vollem Einsatz testen. <a href="https://ppcblogpro.com/google-ai-max-replaces-dynamic-search-ads/" target="_blank">Quelle ↗</a></p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- MASSNAHME 3 -->
+    <h3 class="sub fade-in" style="color:var(--green);font-size:12px;">📡 Maßnahme 3 — Tracking-Update für Off-site Journey</h3>
+    <p style="font-family:'Space Mono',monospace;font-size:9px;color:#555;margin-bottom:1rem;" class="fade-in">Für E-Commerce Projekte</p>
+    <div class="step-list fade-in">
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>Consent-Platzierung auf Checkout-Seiten prüfen</strong>
+          <p>begin_checkout ist neuer erster Touchpoint. Consent muss davor laden. Direkteinstieg testen. Consent-Rate = Attribution-Rate.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>begin_checkout als Top-of-Funnel KPI einführen</strong>
+          <p>Seitenaufruf ist kein garantierter Funnel-Einstieg mehr. Dashboards entsprechend anpassen.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>Dark Conversion Risiko in Reports kennzeichnen</strong>
+          <p>Hinweis: Sessions-Metrik unterschätzt Markeneinfluss. Einige Käufe kommen per AI Mode ohne Web-Session. <a href="https://roirevolution.com/blog/ai-search-google-io-2026/" target="_blank">Formulierungshilfe ↗</a></p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- MASSNAHME 4 -->
+    <h3 class="sub fade-in" style="color:var(--green);font-size:12px;">🔌 Maßnahme 4 — Google Merchant Center / UCP API Readiness</h3>
+    <p style="font-family:'Space Mono',monospace;font-size:9px;color:#555;margin-bottom:1rem;" class="fade-in">Für E-Commerce Projekte mit Shopping Ads</p>
+    <div class="step-list fade-in">
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>native_commerce Attribut im Merchant Center setzen</strong>
+          <p>Ohne dieses Attribut kein "Kaufen"-Button in AI Mode. Über supplemental data source hinzufügen. <a href="https://developers.google.com/merchant/ucp/guides/merchant-center" target="_blank">Offizielle Docs ↗</a></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>UCP Early Access Antragsformular einreichen</strong>
+          <p>Invite-only, US-Start mit globalem Rollout. Jetzt einreichen für EU-Queue. <a href="https://support.google.com/merchants/answer/16992327" target="_blank">Merchant Center Onboarding ↗</a></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>Produkt-Feeds mit konversationellen Attributen anreichern</strong>
+          <p>KI-Agenten filtern nach spezifischen Attributen (Material, Wettereigenschaften, Maße). Standard-Titel reichen nicht. <a href="https://www.semrush.com/blog/universal-commerce-protocol/" target="_blank">Semrush UCP Guide ↗</a></p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-check">✓</div>
+        <div class="step-item-body">
+          <strong>Server-side Conversion Tracking für UCP planen</strong>
+          <p>UCP Order-Webhook → S2S GA4 Event + Google Ads Conversion Import. Einziger Weg, Website-bypassing Käufe zu messen. <a href="https://ingestlabs.com/blogs/the-complete-server-side-tracking-2026/" target="_blank">S2S Guide ↗</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="refs fade-in">
+      <a href="https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/" target="_blank">DSA → AI Max ↗</a>
+      <a href="https://blog.google/products/ads-commerce/ai-max-new-features/" target="_blank">AI Max Features ↗</a>
+      <a href="https://searchengineland.com/google-tests-new-conversational-ad-formats-in-ai-mode-and-search-478115" target="_blank">Neue Anzeigenformate ↗</a>
+      <a href="https://developers.google.com/merchant/ucp/guides/merchant-center" target="_blank">UCP Merchant Center ↗</a>
+      <a href="https://ingestlabs.com/blogs/the-complete-server-side-tracking-2026/" target="_blank">S2S Tracking ↗</a>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 8 — FAZIT
+═══════════════════════════════════════════ -->
+<section id="summary">
+  <div class="section-header fade-in">
+    <div class="section-num">08</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Folie 8 — Zusammenfassung</div>
+      <h2 class="section-title">Das Fazit</h2>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div class="block block-red fade-in">
+      <strong>Was sich grundlegend verändert hat</strong>
+      <p>Google ist keine Traffic-Quelle mehr. Es ist eine Entscheidungsmaschine und Transaktionsabwickler. Die Websites unserer Kunden werden zu Fulfillment-Backends — nicht mehr zu Conversion-Funnels. Unser Measurement-Stack wurde für ein Modell gebaut, das gerade abgeschaltet wird.</p>
+    </div>
+
+    <table class="styled fade-in">
+      <tr><th>Maßnahme</th><th>Dringlichkeit</th><th>Betroffene Kunden</th><th>Verantwortlich</th></tr>
+      <tr><td>GEO — strukturierte Daten + KI-Zitierungen</td><td><span class="tag tag-red">Jetzt</span></td><td>Alle Kunden</td><td>Tracking + Content</td></tr>
+      <tr><td>AI Max — DSA Migration</td><td><span class="tag tag-red">Vor Sept. 2026</span></td><td>Alle Google Ads Kunden</td><td>Ads-Team</td></tr>
+      <tr><td>Consent + Funnel Audit</td><td><span class="tag tag-amber">Dieses Quartal</span></td><td>E-Commerce Projekte</td><td>Tracking</td></tr>
+      <tr><td>native_commerce + UCP Antrag</td><td><span class="tag tag-amber">Dieses Quartal</span></td><td>E-Commerce Projekte</td><td>Tracking</td></tr>
+      <tr><td>S2S Tracking für UCP-Bestellungen</td><td><span class="tag tag-green">Jetzt planen</span></td><td>E-Commerce Kunden</td><td>Tracking</td></tr>
+      <tr><td>DSGVO-Lücke — UCP Consent</td><td><span class="tag tag-red">Jetzt flaggen</span></td><td>Alle E-Commerce</td><td>Tracking + Legal</td></tr>
+    </table>
+
+    <p style="font-family:'Space Mono',monospace;font-size:9px;color:var(--grey);margin-top:1rem;" class="fade-in">Alle Aussagen quellenbasiert fact-gecheckt. Nicht bestätigte Gemini-Marketingaussagen wurden geprüft und ausgeschlossen.</p>
+
+    <div class="refs fade-in">
+      <a href="https://blog.google/innovation-and-ai/sundar-pichai-io-2026/" target="_blank">Sundar Pichai Keynote ↗</a>
+      <a href="https://blog.google/products-and-platforms/products/search/search-io-2026/" target="_blank">Search I/O 2026 ↗</a>
+      <a href="https://blog.google/products/ads-commerce/google-marketing-live-search-ads/" target="_blank">Google Marketing Live ↗</a>
+      <a href="https://ucp.dev/documentation/core-concepts/" target="_blank">UCP Spezifikation ↗</a>
+      <a href="https://developers.google.com/merchant/ucp/guides/ucp-profile" target="_blank">UCP Developer Docs ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Luka</div>
+  <div class="footer-note">
+    Google AI 2026 — Team-Briefing<br>
+    Basierend auf Google I/O, 19. Mai 2026
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
